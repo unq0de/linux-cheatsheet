@@ -12,15 +12,15 @@ For a better experience, check out the [interactive webpage](https://unq0de.gith
 
 ## Contents
 
-**Fundamentals**: [Conventions](#conventions) · [Getting help](#help) · [Navigation](#navigation) · [Files and directories](#files) · [Viewing and editing](#viewing) · [Searching](#searching) · [Text processing](#text)
+A quick way into the section you need. The reference is grouped by topic so you can scan it without working through a long list.
 
-**System**: [Permissions](#permissions) · [Processes and signals](#processes) · [System info and performance](#sysinfo) · [Services and logs](#services) · [Scheduling](#scheduling) · [Packages](#packages) · [Users and groups](#users)
-
-**Network and storage**: [Networking](#network) · [SSH](#ssh) · [Firewall](#firewall) · [Archives and compression](#archives) · [Disks and filesystems](#disks)
-
-**Shell**: [Variables and expansion](#shell) · [Redirection and pipes](#redirection) · [Scripting essentials](#scripting) · [tmux](#tmux) · [Keyboard shortcuts](#shortcuts)
-
-**Reference**: [One-liners](#oneliners) · [Troubleshooting](#troubleshooting)
+| Section | Topics |
+|:--|:--|
+| **Fundamentals** | [Conventions](#conventions) · [Getting help](#help) · [Navigation](#navigation) · [Files and directories](#files) · [Viewing and editing](#viewing) · [Searching](#searching) · [Text processing](#text) |
+| **System** | [Permissions](#permissions) · [Processes and signals](#processes) · [System info and performance](#sysinfo) · [Services and logs](#services) · [Scheduling](#scheduling) · [Packages](#packages) · [Users and groups](#users) |
+| **Network & storage** | [Networking](#network) · [SSH](#ssh) · [Firewall](#firewall) · [Archives and compression](#archives) · [Disks and filesystems](#disks) |
+| **Shell** | [Variables and expansion](#shell) · [Redirection and pipes](#redirection) · [Scripting essentials](#scripting) · [tmux](#tmux) · [Keyboard shortcuts](#shortcuts) |
+| **Reference** | [One-liners](#oneliners) · [Troubleshooting](#troubleshooting) |
 
 ---
 
@@ -1360,3 +1360,4 @@ docker system prune
 | System is slow | `uptime`, `vmstat 1`, `iostat -xz 1` | CPU-bound, swapping, or waiting on disk |
 
 [Back to top](#top)
+
