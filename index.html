@@ -85,8 +85,8 @@
   .search input::-webkit-search-cancel-button { display: none; }
   .clear {
     display: none;
-    position: absolute; right: 0; top: 50%; transform: translateY(-50%);
-    color: var(--muted); font-size: 18px; line-height: 1;
+    position: absolute; right: 15px; top: 50%; transform: translateY(-50%);
+    color: var(--muted); font-size: 20px; line-height: 1;
   }
   .search.has-value .clear { display: block; }
   .text-btn { color: var(--muted); font-size: 14px; white-space: nowrap; }
@@ -234,16 +234,18 @@
 <header class="topbar">
   <button class="text-btn menu-btn" id="menuBtn">Contents</button>
   <a class="brand" href="./" id="brandText">Linux Command Reference</a>
-  <div class="search" id="searchBox">
-    <input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-label="Search the reference">
-    <button class="clear" id="clearBtn" aria-label="Clear search">&times;</button>
-  </div>
   <button class="text-btn" id="themeBtn">Dark</button>
 </header>
 
 <div class="layout">
   <nav class="sidebar" id="sidebar" aria-label="Sections"></nav>
   <main id="main">
+    <div class="search-sticky">
+      <div class="search" id="searchBox">
+        <input id="q" type="search" placeholder="Search Linux commands…" autocomplete="off" spellcheck="false" aria-label="Search the reference">
+        <button class="clear" id="clearBtn" aria-label="Clear search">&times;</button>
+      </div>
+    </div>
     <div class="intro" id="intro"></div>
     <div class="status" id="status" aria-live="polite"></div>
     <div id="content"></div>
