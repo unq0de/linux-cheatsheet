@@ -67,7 +67,7 @@
   .search input {
     width: 100%;
     height: 40px;
-    padding: 0 30px 0 14px;
+    padding: 0 40px 0 14px;
     font: inherit;
     color: var(--fg);
     background: var(--code-bg);
@@ -85,10 +85,19 @@
   .search input::-webkit-search-cancel-button { display: none; }
   .clear {
     display: none;
-    position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    width: 22px; height: 22px;
     color: var(--muted); font-size: 18px; line-height: 1;
   }
   .search.has-value .clear { display: block; }
+  .kbd {
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    font: 12px/20px var(--mono); color: var(--muted);
+    padding: 0 7px; border: 1px solid var(--rule); border-radius: 4px;
+    pointer-events: none;
+  }
+  .search:focus-within .kbd, .search.has-value .kbd { display: none; }
+  @media (hover: none) { .kbd { display: none; } }
   .text-btn { color: var(--muted); font-size: 14px; white-space: nowrap; }
   .text-btn:hover { color: var(--fg); }
   #themeBtn { margin-left: auto; }
@@ -188,6 +197,7 @@
   details > :not(summary) { margin-left: 14px; }
 
   mark.hl { background: var(--mark); color: inherit; }
+  mark.hl.cur { outline: 2px solid var(--fg); outline-offset: 1px; }
   .is-hidden { display: none !important; }
   .empty { padding: 40px 0; color: var(--muted); }
 
@@ -235,7 +245,8 @@
   <button class="text-btn menu-btn" id="menuBtn">Contents</button>
   <a class="brand" href="./" id="brandText">Linux Command Reference</a>
   <div class="search" id="searchBox">
-    <input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-label="Search the reference">
+    <input id="q" type="search" placeholder="Search commands…" autocomplete="off" spellcheck="false" aria-label="Search the reference">
+    <kbd class="kbd">/</kbd>
     <button class="clear" id="clearBtn" aria-label="Clear search">&times;</button>
   </div>
   <button class="text-btn" id="themeBtn">Dark</button>
@@ -275,6 +286,18 @@
   var statusEl = $('#status');
   var emptyEl = $('#empty');
   var sections = [];
+  var matches = [], cur = -1;
+
+  // Jump to the next (step = 1) or previous (step = -1) highlighted match.
+  function go(step) {
+    if (!matches.length) return;
+    if (matches[cur]) matches[cur].classList.remove('cur');
+    if (cur < 0 && step < 0) cur = 0;
+    cur = (cur + step + matches.length) % matches.length;
+    matches[cur].classList.add('cur');
+    matches[cur].scrollIntoView({ block: 'center', behavior: 'smooth' });
+    statusEl.textContent = 'Match ' + (cur + 1) + ' of ' + matches.length;
+  }
 
   // ---------- Theme ----------
   var themeBtn = $('#themeBtn');
@@ -617,10 +640,12 @@
           $$('details:not(.is-hidden) > summary', s.el).forEach(function (sum) { highlight(sum, re); });
         }
       });
-      statusEl.innerHTML = total
-        ? total + (total === 1 ? ' result' : ' results') + ' in ' + secCount + (secCount === 1 ? ' section' : ' sections')
+      matches = $$('mark.hl', content); cur = -1;
+      statusEl.textContent = total
+        ? total + (total === 1 ? ' result' : ' results') + ' in ' + secCount + (secCount === 1 ? ' section' : ' sections') + ' · Enter for next match'
         : '';
     } else {
+      matches = []; cur = -1;
       statusEl.textContent = '';
     }
 
@@ -666,9 +691,9 @@
     } else if (e.key === 'Escape' && document.activeElement === input) {
       if (input.value) { input.value = ''; search(''); }
       else input.blur();
-    } else if (e.key === 'Enter' && document.activeElement === input) {
-      var first = $('.sec:not(.is-hidden)', content);
-      if (first) first.scrollIntoView({ behavior: 'smooth' });
+    } else if (document.activeElement === input && (e.key === 'Enter' || e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      e.preventDefault();
+      go(e.key === 'ArrowUp' || (e.key === 'Enter' && e.shiftKey) ? -1 : 1);
     }
   });
 })();
